@@ -48,9 +48,9 @@ Findings classify as **mechanical** (fixable by migration) or **advisory**
 - frontmatter present with `format: 2`; generated fields match the
   document (`rounds` = section count, `open_items` = live slugs).
 - every round heading is followed by a parseable round marker.
-- claim headings use only the closed type set; `open:`/`todo:` headings
+- claim headings use only the closed type set; `open:`/`todo:`/`failed:` headings
   carry slugs; slugs are unique across the document.
-- every `resolved: <slug>` matches an earlier `open:`/`todo:` slug.
+- every `resolved: <slug>` matches an earlier `open:`/`todo:`/`failed:` slug.
 - every filesystem/URL `[[Label|target]]` exists and has a
   state-and-freshness row in the same round; targets are absolute.
 - every target-less `[[slug]]` matches a claim slug.

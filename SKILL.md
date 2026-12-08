@@ -130,10 +130,9 @@ state-and-freshness section.
   be trusted blindly.
 - **Summary of the conversation**: typed claims per *Typed claims* in
   handoff-conventions.md — a `Goal:` line, then `decision:` / `fact:` /
-  `open:` / `todo:` / `failed:` / `resolved:` / `note:` sections, absolute UTC dates, slugged open items;
-  carry live `failed:` dead ends
-  forward, give a next step, close items with `resolved: <slug>`, never by editing older
-  sections.
+  `open:` / `todo:` / `failed:` / `resolved:` / `note:` sections, absolute
+  UTC dates, slugged items; carry live `failed:` forward, give a next step,
+  close with `resolved: <slug>`, never by editing older sections.
 - **Suggested skills**: which skills the next agent should call the Skill
   tool for.
 - **Workspace snapshot** (required): a bounded, reproducible directory map
@@ -153,7 +152,7 @@ state-and-freshness section.
   (per *Typed claims* and *Artifact links* in
   [handoff-conventions.md](handoff-conventions.md)); every linked
   filesystem target also gets a state-and-freshness row, and each slug you
-  close must match an earlier `open:`/`todo:` slug.
+  close must match an earlier `open:`/`todo:`/`failed:` slug.
 - Follow the multi-round contract in
   [handoff-conventions.md](handoff-conventions.md): your update section
   is self-contained (own round marker, state-and-freshness, and workspace

@@ -160,7 +160,7 @@ wiki pages — are wikilinks, never bare paths dropped into prose:
   the target is required and machine-checkable, the label is the readable
   handle.
 - `[[claim-slug]]` (no target) cross-references an `open:`/`todo:`/
-  `resolved:` slug within the same document.
+  `failed:`/`resolved:` slug within the same document.
 - Every linked filesystem artifact must also appear as a row in the
   state-and-freshness section: the link is the handle, the row is the
   verification record.
