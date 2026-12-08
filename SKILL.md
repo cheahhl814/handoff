@@ -129,9 +129,10 @@ state-and-freshness section.
   changed since this handoff was written, that part of the summary should not
   be trusted blindly.
 - **Summary of the conversation**: typed claims per *Typed claims* in
-  handoff-conventions.md — `decision:` / `fact:` / `open:` / `todo:` /
-  `resolved:` / `note:` sections, absolute UTC dates, slugged open items;
-  close open items with `resolved: <slug>`, never by editing older
+  handoff-conventions.md — a `Goal:` line, then `decision:` / `fact:` /
+  `open:` / `todo:` / `failed:` / `resolved:` / `note:` sections, absolute UTC dates, slugged open items;
+  carry live `failed:` dead ends
+  forward, give a next step, close items with `resolved: <slug>`, never by editing older
   sections.
 - **Suggested skills**: which skills the next agent should call the Skill
   tool for.
@@ -206,7 +207,7 @@ step.
      state-and-freshness. A link target with no matching state row is an
      **unindexed reference** — report it as unverifiable.
    - **Claim slugs.** Each `resolved: <slug>` must match an earlier
-     `open:`/`todo:` slug in the document (an unmatched resolution is a
+     `open:`/`todo:`/`failed:` slug in the document (an unmatched resolution is a
      finding); `open:`/`todo:` slugs closed by a later `resolved:` are
      done. A round whose summary is untyped prose is reported as such and
      parsed with lower confidence.
@@ -222,7 +223,8 @@ step.
    explain are unexpected changes — surface them, folding ambiguous cases
    into the step 6 stop point.
 
-5. **Summarise.** Give a concise picture of decisions made, facts established,
+5. **Summarise.** Give a concise picture of the goal, live `failed:` dead
+   ends (do not repeat them), decisions made, facts established,
    live open items — slugs already closed by a `resolved:` are excluded —
    todos, and notes as recorded in the handoff (typed or legacy prose).
 

@@ -534,10 +534,12 @@ const SUMMARY_SYSTEM_PROMPT = `You write the narrative part of a session handoff
 Return exactly two markdown sections, with these headings and nothing else:
 
 ### Summary of the conversation
+- **goal**: one line on what the work is meant to achieve
 - **decisions**: what was decided and why
 - **work completed**: what actually changed or was produced
 - **open questions**: anything unresolved
-- **next steps**: the concrete next actions, in order
+- **failed (DO NOT REPEAT)**: what was tried and why it failed, including still-valid ones from the previous round; "none" if none
+- **next steps**: the concrete next actions, in order; "none" if none
 
 ### Suggested skills
 - skill-name — why the next agent should call it
@@ -555,9 +557,11 @@ Rules:
 Example of a correct answer:
 
 ### Summary of the conversation
+- **goal**: make loader startup fast
 - **decisions**: use a single SQLite file for the cache
 - **work completed**: added the cache module and its unit test
 - **open questions**: eviction policy is still undecided
+- **failed (DO NOT REPEAT)**: pickle cache, broke across Python versions
 - **next steps**: 1) decide eviction, 2) wire the cache into the loader
 
 ### Suggested skills
@@ -565,10 +569,13 @@ Example of a correct answer:
 
 /** Shared summariser prompt so every harness asks the model the same thing. */
 function buildSummaryPrompt(opts) {
-	const { rules, conversation, files } = opts;
+	const { rules, conversation, files, previous } = opts;
 	return [
 		"## Handoff content rules",
 		rules || "(rules unavailable — follow the system prompt)",
+		"",
+		"## Previous round (only for carrying forward failed attempts)",
+		previous || "(none)",
 		"",
 		"## Conversation to compact",
 		conversation,
@@ -596,9 +603,11 @@ function buildRepairPrompt(opts) {
 		"Answer again, with nothing but these two sections and these exact headings:",
 		"",
 		"### Summary of the conversation",
+		"- **goal**: ...",
 		"- **decisions**: ...",
 		"- **work completed**: ...",
 		"- **open questions**: ...",
+		"- **failed (DO NOT REPEAT)**: ...",
 		"- **next steps**: ...",
 		"",
 		"### Suggested skills",
@@ -952,6 +961,8 @@ function main(argv) {
 					rules,
 					conversation: conversation.slice(-cfg.maxConversationChars),
 					files: state.files,
+					// ponytail: model carries dead ends forward; a fallback round drops them.
+					previous: latestSection(readHandoff(cwd, cfg))?.raw?.slice(0, 6000),
 				}),
 			};
 		}

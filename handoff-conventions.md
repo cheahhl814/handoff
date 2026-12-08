@@ -87,9 +87,11 @@ arguments were passed. Then the body, containing:
   This lets the next session detect stale context: if any of these files have
   changed since this handoff was written, that part of the summary should not
   be trusted blindly.
+- **Goal** (required): the summary opens with one `Goal:` line stating what
+  the work is meant to achieve.
 - **Summary of the conversation**: typed claims per *Typed claims* below —
-  `decision:` / `fact:` / `open:` / `todo:` / `resolved:` / `note:`
-  sections; legacy prose summaries remain valid and readable.
+  `decision:` / `fact:` / `open:` / `todo:` / `failed:` / `resolved:` /
+  `note:` sections; legacy prose summaries remain valid and readable.
 - **Suggested skills**: which skills the next agent should call the Skill
   tool for.
 - **Workspace snapshot** (required): a bounded, reproducible map of the
@@ -118,22 +120,30 @@ See [[takeover-spec|/abs/path/to/takeover-spec.md]].
 #### todo: verify-claude-hook-in-real-session
 Claude Code five-hour account limit blocked the end-to-end run on 2026-10-28.
 
+#### failed: select-dialog-on-shutdown
+DO NOT REPEAT: ctx.ui.select() hangs during session_shutdown.
+
 #### resolved: creation-policy-opt-in
 Settled 2026-10-28 (second round): no handoff.md is created without the user asking.
 
 #### note: state-and-freshness and snapshots are computed locally, never by the model
 ```
 
-Types are closed: `decision:`, `fact:`, `open:`, `todo:`, `resolved:`,
-`note:`. Rules:
+Types are closed: `decision:`, `fact:`, `open:`, `todo:`, `failed:`,
+`resolved:`, `note:`. Rules:
 
 - One claim per `####` section; anything that fits no type is dropped —
   noise is the enemy.
 - Absolute UTC dates only — never "yesterday" or "earlier today".
 - `open:` and `todo:` headings carry a short kebab-case slug (a few
   words); `resolved: <slug>` closes exactly that slug in a later round.
+- `failed: <slug>` records a dead end: what was tried and why it failed,
+  marked DO NOT REPEAT. Each new round restates every live one, since
+  takeover reads only the latest round; `resolved: <slug>` retires it.
+- Every round has at least one `todo:` as its next step, or a
+  `note: no next step`.
 - `resolved:` may only reference a slug that exists in an earlier
-  `open:`/`todo:` section, and records when and how the item settled,
+  `open:`/`todo:`/`failed:` section, and records when and how the item settled,
   with evidence links. Older sections are never edited.
 - A claim superseded by later information is superseded by a new claim in
   a later round — never by editing the old one.
@@ -232,7 +242,7 @@ The takeover sub-skill checks each state-and-freshness entry against:
    the target also appears as a state row. A link target with no matching
    state row is an **unindexed reference**: report it as unverifiable.
 6. claim structure: whether the summary is typed; each `resolved: <slug>`
-   matched against an earlier `open:`/`todo:` slug in the document (an
+   matched against an earlier `open:`/`todo:`/`failed:` slug in the document (an
    unmatched resolution is a finding); `open:`/`todo:` slugs closed by a
    later `resolved:` are reported as resolved.
 
